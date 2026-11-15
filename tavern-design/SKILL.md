@@ -54,11 +54,11 @@ description: "角色卡与世界书的叙事设计阶段：大方向讨论、世
 
 ## 子代理
 
-调用时由 Agent harness 注入任务，主代理在 task 字符串里携带下表「输入」一列的参数，并按下表「输出」一列处理返回。
+调用时由 Agent harness 注入任务，主代理在 task 字符串里携带下表「输入」一列的参数，并按下表「输出」一列所述的产物衔接后续步骤。
 
 | 子代理 | 作用 | 输入 | 输出 |
 |--------|------|------|------|
-| conversion-agent | 材料转化分片处理 | 源文件路径、行范围、输出路径；前序大纲片段路径（如有） | 按规范写入输出路径，并运行 `scripts/validate-conversion-outline.mjs` 自验片段；另返回 `missing_names` 供主代理合并 |
+| conversion-agent | 材料转化分片处理 | 源文件路径、行范围、输出路径；已完成大纲片段路径（如有） | 按规范写入输出路径，并运行 `scripts/validate-conversion-outline.mjs` 自验片段；另返回 `missing_names` 供主代理合并 |
 
 长文本分片调用与合并的衔接见 `references/conversion.md`、`references/conversion/outline.md`。
 
